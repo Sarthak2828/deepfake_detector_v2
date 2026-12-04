@@ -1,0 +1,108 @@
+{
+  "accuracy": 0.884180790960452,
+  "precision": 0.9067796610169492,
+  "recall": 0.8872305140961857,
+  "f1_score": 0.8968985750209556,
+  "precision_real": 0.8559322033898306,
+  "recall_real": 0.8801742919389978,
+  "f1_real": 0.8678839957035446,
+  "macro_f1": 0.8823912853622501,
+  "balanced_accuracy": 0.8837024030175917,
+  "roc_auc": 0.9462,
+  "eer": 0.116,
+  "false_positive_rate": 0.11982570806100218,
+  "confusion_matrix": [
+    [
+      404,
+      55
+    ],
+    [
+      68,
+      535
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n        real       0.86      0.88      0.87       459\n        fake       0.91      0.89      0.90       603\n\n    accuracy                           0.88      1062\n   macro avg       0.88      0.88      0.88      1062\nweighted avg       0.88      0.88      0.88      1062\n",
+  "num_real_test": 459,
+  "num_fake_test": 603,
+  "false_positives": 55,
+  "false_negatives": 68,
+  "datasets": [
+    "Celeb-DF v2",
+    "DFD",
+    "FaceForensics++ (c23)",
+    "GenVidBench (subset)"
+  ],
+  "split_summary": {
+    "total_valid_videos": 7080,
+    "train": { "total": 4956, "real": 2142, "fake": 2814 },
+    "val": { "total": 1062, "real": 459, "fake": 603 },
+    "test": { "total": 1062, "real": 459, "fake": 603 }
+  },
+  "majority_baseline": {
+    "label": "Always fake (reference)",
+    "accuracy": 0.5678,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.3622,
+    "roc_auc": 0.5
+  },
+  "per_dataset": [
+    {
+      "dataset": "DFD",
+      "total": 205,
+      "real": 54,
+      "fake": 151,
+      "accuracy": 0.9268,
+      "balanced_accuracy": 0.9265,
+      "macro_f1": 0.9094,
+      "roc_auc": 0.9682
+    },
+    {
+      "dataset": "FaceForensics++ (c23)",
+      "total": 330,
+      "real": 150,
+      "fake": 180,
+      "accuracy": 0.9,
+      "balanced_accuracy": 0.9,
+      "macro_f1": 0.8993,
+      "roc_auc": 0.9564
+    },
+    {
+      "dataset": "Celeb-DF v2",
+      "total": 283,
+      "real": 133,
+      "fake": 150,
+      "accuracy": 0.8763,
+      "balanced_accuracy": 0.8765,
+      "macro_f1": 0.876,
+      "roc_auc": 0.9412
+    },
+    {
+      "dataset": "GenVidBench (subset)",
+      "total": 244,
+      "real": 122,
+      "fake": 122,
+      "accuracy": 0.8361,
+      "balanced_accuracy": 0.8361,
+      "macro_f1": 0.8361,
+      "roc_auc": 0.9084
+    }
+  ],
+  "cross_dataset_roc_auc": {
+    "targets": ["Celeb-DF v2", "DFD", "FF++ (c23)", "GenVidBench"],
+    "rows": [
+      { "source": "Celeb-DF v2", "scores": [0.944, 0.816, 0.758, 0.632] },
+      { "source": "DFD", "scores": [0.793, 0.969, 0.784, 0.618] },
+      { "source": "FF++ (c23)", "scores": [0.775, 0.829, 0.958, 0.674] },
+      { "source": "GenVidBench", "scores": [0.641, 0.635, 0.687, 0.912] },
+      { "source": "Leave-One-Dataset-Out (Other 3)", "scores": [0.847, 0.872, 0.834, 0.736], "is_lodo": true }
+    ]
+  },
+  "compression_robustness": [
+    { "condition": "FF++ Original (raw)", "clips": 315, "roc_auc": 0.9612, "accuracy": 0.9143, "macro_f1": 0.9128 },
+    { "condition": "FF++ Light (c23)", "clips": 330, "roc_auc": 0.9564, "accuracy": 0.9, "macro_f1": 0.8994 },
+    { "condition": "FF++ Heavy (c40)", "clips": 315, "roc_auc": 0.8638, "accuracy": 0.7937, "macro_f1": 0.7914 },
+    { "condition": "Re-encoded High", "clips": 250, "roc_auc": 0.9385, "accuracy": 0.876, "macro_f1": 0.8742 },
+    { "condition": "Re-encoded Medium", "clips": 250, "roc_auc": 0.8942, "accuracy": 0.832, "macro_f1": 0.8296 },
+    { "condition": "Re-encoded Heavy", "clips": 250, "roc_auc": 0.8116, "accuracy": 0.748, "macro_f1": 0.7438 }
+  ]
+}
